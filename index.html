@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurukshetra Interactive Map & Digital Wayfinding</title>
+  
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet Routing Machine CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Louvre-Style Modern Drawer Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <header class="brand-header">
+        <div class="brand-title">
+          <i class="fa-solid fa-compass"></i>
+          <div>
+            <h1>KURUKSHETRA</h1>
+            <span>Sacred Land & Cultural Explorer</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Location Action Bar -->
+      <section class="live-status-card">
+        <button id="locate-btn" class="btn-primary">
+          <i class="fa-solid fa-crosshairs"></i> Get Live Location
+        </button>
+        <div id="status-text" class="status-indicator">Locating device...</div>
+      </section>
+
+      <!-- Search Bar -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search places, temples, museums...">
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs">
+        <button class="tab-btn active" data-category="all">All</button>
+        <button class="tab-btn" data-category="spiritual">Spiritual & Sacred</button>
+        <button class="tab-btn" data-category="knowledge">Museums & Knowledge</button>
+      </div>
+
+      <!-- Hotspots List -->
+      <div class="places-list" id="places-list">
+        <!-- Dynamically injected -->
+      </div>
+
+      <!-- Louvre-Style Step-by-Step Navigation Drawer -->
+      <div class="navigation-panel hidden" id="navigation-panel">
+        <div class="nav-header">
+          <h3><i class="fa-solid fa-route"></i> Wayfinding Directions</h3>
+          <button id="close-nav-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="route-summary" id="route-summary">Calculating route...</div>
+        <div class="directions-list" id="directions-list"></div>
+      </div>
+    </aside>
+
+    <!-- Interactive Map Canvas -->
+    <main class="map-container">
+      <div id="map"></div>
+
+      <!-- Floating Map Control Overlays -->
+      <div class="map-controls">
+        <button class="map-control-btn" id="recenter-btn" title="Recenter User Location">
+          <i class="fa-solid fa-location-arrow"></i>
+        </button>
+        <button class="map-control-btn" id="reset-view-btn" title="Reset Kurukshetra View">
+          <i class="fa-solid fa-map"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
