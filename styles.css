@@ -1,12 +1,36 @@
+/* --- Color Variables --- */
 :root {
+  /* Default Dark Mode Theme */
   --bg-dark: #121212;
   --panel-bg: #1e1e24;
+  --card-bg: #16161c;
   --accent-gold: #d4af37;
+  --accent-blue: #3498db;
   --accent-red: #e63946;
   --text-main: #f4f4f6;
+  --text-title: #ffffff;
   --text-muted: #a0a0ab;
   --border-color: #2a2a35;
   --card-hover: #262630;
+  --input-bg: #141418;
+  --box-shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --bg-dark: #f5f5f7;
+  --panel-bg: #ffffff;
+  --card-bg: #f8f9fa;
+  --accent-gold: #b8860b;
+  --accent-blue: #2980b9;
+  --accent-red: #d90429;
+  --text-main: #2b2d42;
+  --text-title: #111111;
+  --text-muted: #6c757d;
+  --border-color: #e2e8f0;
+  --card-hover: #edf2f7;
+  --input-bg: #f1f3f5;
+  --box-shadow: rgba(0, 0, 0, 0.1);
 }
 
 * {
@@ -14,6 +38,7 @@
   margin: 0;
   padding: 0;
   font-family: 'Inter', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 body, html {
@@ -30,7 +55,7 @@ body, html {
   width: 100vw;
 }
 
-/* Sidebar Styles (Louvre Digital Reference) */
+/* Sidebar Styles */
 .sidebar {
   width: 420px;
   background: var(--panel-bg);
@@ -38,13 +63,16 @@ body, html {
   display: flex;
   flex-direction: column;
   z-index: 1000;
-  box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  box-shadow: 4px 0 24px var(--box-shadow);
   position: relative;
 }
 
 .brand-header {
   padding: 24px 20px;
   border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .brand-title {
@@ -60,9 +88,9 @@ body, html {
 
 .brand-title h1 {
   font-family: 'Cinzel', serif;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 1.5px;
-  color: #fff;
+  color: var(--text-title);
 }
 
 .brand-title span {
@@ -70,6 +98,26 @@ body, html {
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--card-hover);
+  color: var(--accent-gold);
 }
 
 .live-status-card {
@@ -81,7 +129,7 @@ body, html {
   width: 100%;
   padding: 12px;
   background: var(--accent-gold);
-  color: #000;
+  color: #fff;
   font-weight: 600;
   border: none;
   border-radius: 8px;
@@ -90,11 +138,10 @@ body, html {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s ease;
 }
 
 .btn-primary:hover {
-  background: #f1c40f;
+  opacity: 0.9;
 }
 
 .status-indicator {
@@ -120,10 +167,10 @@ body, html {
 .search-box input {
   width: 100%;
   padding: 12px 12px 12px 40px;
-  background: #141418;
+  background: var(--input-bg);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: #fff;
+  color: var(--text-main);
   font-size: 14px;
 }
 
@@ -149,12 +196,11 @@ body, html {
   font-size: 11px;
   border-radius: 6px;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 .tab-btn.active, .tab-btn:hover {
   background: var(--accent-gold);
-  color: #000;
+  color: #ffffff;
   border-color: var(--accent-gold);
   font-weight: 600;
 }
@@ -167,13 +213,12 @@ body, html {
 }
 
 .place-card {
-  background: #16161c;
+  background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 12px;
   cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
 }
 
 .place-card:hover {
@@ -185,7 +230,7 @@ body, html {
 .place-card h4 {
   font-size: 15px;
   margin-bottom: 4px;
-  color: #fff;
+  color: var(--text-title);
 }
 
 .place-card p {
@@ -209,13 +254,13 @@ body, html {
   font-weight: 600;
 }
 
-.tag.spiritual { background: rgba(212, 175, 55, 0.2); color: #d4af37; }
-.tag.knowledge { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+.tag.spiritual { background: rgba(212, 175, 55, 0.2); color: var(--accent-gold); }
+.tag.knowledge { background: rgba(52, 152, 219, 0.2); color: var(--accent-blue); }
 
 .nav-navigate-btn {
   padding: 6px 12px;
   background: var(--border-color);
-  color: #fff;
+  color: var(--text-main);
   border: none;
   border-radius: 6px;
   font-size: 11px;
@@ -224,7 +269,7 @@ body, html {
 
 .nav-navigate-btn:hover {
   background: var(--accent-gold);
-  color: #000;
+  color: #fff;
 }
 
 /* Navigation Drawer */
@@ -251,7 +296,7 @@ body, html {
 .close-btn {
   background: none;
   border: none;
-  color: #fff;
+  color: var(--text-main);
   font-size: 24px;
   cursor: pointer;
 }
@@ -259,7 +304,7 @@ body, html {
 .route-summary {
   margin: 16px 0;
   padding: 12px;
-  background: #141418;
+  background: var(--input-bg);
   border-left: 4px solid var(--accent-gold);
   border-radius: 4px;
   font-weight: 500;
@@ -311,18 +356,17 @@ body, html {
   border-radius: 50%;
   background: var(--panel-bg);
   border: 1px solid var(--border-color);
-  color: #fff;
+  color: var(--text-main);
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 12px var(--box-shadow);
 }
 
 .map-control-btn:hover {
   background: var(--accent-gold);
-  color: #000;
+  color: #fff;
 }
 
-/* Hide default Leaflet routing panel container for customized Louvre UI */
 .leaflet-routing-container {
   display: none !important;
 }
